@@ -1,0 +1,456 @@
+{
+  "users": [
+    {
+      "id": "usr_admin_01",
+      "username": "admin",
+      "password": "scrypt:58ae5d2ed2ddcfa1f2c1e432c3b0b92b:4a10d713b60915240f68124e0c57f2fbaaff804594e6fce57cd241d6d2049faf4cf089f267e3c4cbf87ad152007e210b5fac36da77e69a2d8848f86caed7aa9e",
+      "role": "admin",
+      "name": "Administrator Utama",
+      "email": "admin1@mathtrace.edu",
+      "createdAt": "2026-11-01T08:00:00.000Z",
+      "status": "active"
+    },
+    {
+      "id": "usr_guru_01",
+      "username": "guru1",
+      "password": "scrypt:877cd77880c4196cd2a8af81cc6a5c38:f19edc00b94ecdd7ca44b44983c7485c28f90289cbfbff299e32ed42f20044326cc814a0b85c95e63aabacb9d5f02a141a73b0d4463155e644b91b8f0848ea0a",
+      "role": "guru",
+      "name": "Bapak Guru Matematika, S.Pd.",
+      "email": "guru1@mathtrace.edu",
+      "assignedClasses": [
+        "12345E",
+        "MTH-XA-2026"
+      ],
+      "createdAt": "2026-11-01T08:30:00.000Z",
+      "status": "active"
+    },
+    {
+      "id": "usr_siswa_01",
+      "username": "siswa1",
+      "password": "scrypt:a53d195766c6bf6b1b0503330a037e47:164fbf8d7d3358ffa06124de93aa38a7954acb4e5dfa7264ff8b2d3e172b8cd5ed7685244e60df9b7c2da4ffc37b9d7583f7e60fc5f2da71f9d8ef83de843ece",
+      "role": "siswa",
+      "name": "Siswa Pengguna 1",
+      "classCode": "12345E",
+      "className": "X-A",
+      "createdAt": "2026-11-01T09:00:00.000Z",
+      "status": "active"
+    }
+  ],
+  "classes": [
+    {
+      "code": "12345E",
+      "name": "X-A",
+      "grade": "Kelas X SMA / Fase E",
+      "academicYear": "2025/2026",
+      "isActive": true,
+      "teacherId": "usr_guru_01",
+      "studentCount": 1,
+      "students": [
+        {
+          "id": "usr_siswa_01",
+          "name": "Siswa Pengguna 1",
+          "username": "siswa1",
+          "classCode": "12345E",
+          "joinedAt": "2026-11-01T09:00:00.000Z"
+        }
+      ]
+    },
+    {
+      "code": "MTH-XA-2026",
+      "name": "X-B",
+      "grade": "Kelas X SMA / Fase E",
+      "academicYear": "2025/2026",
+      "isActive": true,
+      "teacherId": "usr_guru_01",
+      "studentCount": 0,
+      "students": []
+    },
+    {
+      "code": "FASE-E10",
+      "name": "X-MIPA 1",
+      "grade": "Kelas X SMA / Fase E",
+      "academicYear": "2025/2026",
+      "isActive": true,
+      "studentCount": 0,
+      "students": []
+    }
+  ],
+  "auditLogs": [
+    {
+      "id": "log-1796289049352-rdpj",
+      "timestamp": "2026-12-03T09:10:49.352Z",
+      "actor": "admin",
+      "actorId": "e11c8f50-d27d-42a5-be00-94190d7e3b5e",
+      "role": "admin",
+      "classCode": null,
+      "ip": null,
+      "action": "LOGOUT",
+      "details": "Keluar dari sesi ADMIN",
+      "metadata": {}
+    },
+    {
+      "id": "log-1796288990066-4ggr",
+      "timestamp": "2026-12-03T09:09:50.066Z",
+      "actor": "guru1",
+      "actorId": "8005e722-24a6-4e10-b33f-bfd60a77c560",
+      "role": "guru",
+      "classCode": null,
+      "ip": null,
+      "action": "LOGOUT",
+      "details": "Keluar dari sesi GURU",
+      "metadata": {}
+    },
+    {
+      "id": "log-1796288864952-q84h",
+      "timestamp": "2026-12-03T09:07:44.952Z",
+      "actor": "arum1",
+      "actorId": "c72eb82d-9342-4c40-a7dd-1f9312dd8a06",
+      "role": "siswa",
+      "classCode": "MTH-XA-2026",
+      "ip": null,
+      "action": "LOGOUT",
+      "details": "Keluar dari sesi SISWA",
+      "metadata": {}
+    },
+    {
+      "id": "log-1796288613546-s6rt",
+      "timestamp": "2026-12-03T09:03:33.546Z",
+      "actor": "guru1",
+      "actorId": "8005e722-24a6-4e10-b33f-bfd60a77c560",
+      "role": "guru",
+      "classCode": null,
+      "ip": null,
+      "action": "LOGOUT",
+      "details": "Keluar dari sesi GURU",
+      "metadata": {}
+    },
+    {
+      "id": "log-1796288387625-ng6a",
+      "timestamp": "2026-12-03T08:59:47.625Z",
+      "actor": "guru",
+      "actorId": null,
+      "role": null,
+      "classCode": null,
+      "ip": "127.0.0.1",
+      "action": "LOGIN_GAGAL",
+      "details": "Percobaan login gagal untuk akun \"guru\"",
+      "metadata": {
+        "percobaan": 1
+      }
+    },
+    {
+      "id": "log-1796288375785-ca73",
+      "timestamp": "2026-12-03T08:59:35.785Z",
+      "actor": "arum1",
+      "actorId": "c72eb82d-9342-4c40-a7dd-1f9312dd8a06",
+      "role": "siswa",
+      "classCode": "MTH-XA-2026",
+      "ip": null,
+      "action": "LOGOUT",
+      "details": "Keluar dari sesi SISWA",
+      "metadata": {}
+    },
+    {
+      "id": "log-1796285100954-jni9",
+      "timestamp": "2026-12-03T08:05:00.954Z",
+      "actor": "guru1",
+      "actorId": "8005e722-24a6-4e10-b33f-bfd60a77c560",
+      "role": "guru",
+      "classCode": null,
+      "ip": null,
+      "action": "LOGOUT",
+      "details": "Keluar dari sesi GURU",
+      "metadata": {}
+    },
+    {
+      "id": "log-1796284048295-enpe",
+      "timestamp": "2026-12-03T07:47:28.295Z",
+      "actor": "arum1",
+      "actorId": "c72eb82d-9342-4c40-a7dd-1f9312dd8a06",
+      "role": "siswa",
+      "classCode": "MTH-XA-2026",
+      "ip": null,
+      "action": "LOGOUT",
+      "details": "Keluar dari sesi SISWA",
+      "metadata": {}
+    },
+    {
+      "id": "log-1796283865794-1fq1",
+      "timestamp": "2026-12-03T07:44:25.794Z",
+      "actor": "admin",
+      "actorId": "usr_admin_01",
+      "role": "admin",
+      "classCode": null,
+      "ip": "127.0.0.1",
+      "action": "LOGIN_SUCCESS",
+      "details": "Login berhasil sebagai ADMIN",
+      "metadata": {}
+    },
+    {
+      "id": "log-1796283712909-z6gp",
+      "timestamp": "2026-12-03T07:41:52.909Z",
+      "actor": "arum1",
+      "actorId": null,
+      "role": null,
+      "classCode": null,
+      "ip": "127.0.0.1",
+      "action": "LOGIN_GAGAL",
+      "details": "Percobaan login gagal untuk akun \"arum1\"",
+      "metadata": {
+        "percobaan": 3
+      }
+    },
+    {
+      "id": "log-1796283586620-0b1m",
+      "timestamp": "2026-12-03T07:39:46.620Z",
+      "actor": "arum1",
+      "actorId": null,
+      "role": null,
+      "classCode": null,
+      "ip": "127.0.0.1",
+      "action": "LOGIN_GAGAL",
+      "details": "Percobaan login gagal untuk akun \"arum1\"",
+      "metadata": {
+        "percobaan": 2
+      }
+    },
+    {
+      "id": "log-1796283571387-2nnu",
+      "timestamp": "2026-12-03T07:39:31.387Z",
+      "actor": "guru1",
+      "actorId": "usr_guru_01",
+      "role": "guru",
+      "classCode": null,
+      "ip": null,
+      "action": "LOGOUT",
+      "details": "Keluar dari sesi GURU",
+      "metadata": {}
+    },
+    {
+      "id": "log-1796283524003-wqo1",
+      "timestamp": "2026-12-03T07:38:44.003Z",
+      "actor": "guru1",
+      "actorId": "usr_guru_01",
+      "role": "guru",
+      "classCode": null,
+      "ip": "127.0.0.1",
+      "action": "LOGIN_SUCCESS",
+      "details": "Login berhasil sebagai GURU",
+      "metadata": {}
+    },
+    {
+      "id": "log-1796283475177-paor",
+      "timestamp": "2026-12-03T07:37:55.177Z",
+      "actor": "auliam",
+      "actorId": null,
+      "role": null,
+      "classCode": null,
+      "ip": "127.0.0.1",
+      "action": "LOGIN_GAGAL",
+      "details": "Percobaan login gagal untuk akun \"auliam\"",
+      "metadata": {
+        "percobaan": 1
+      }
+    },
+    {
+      "id": "log-1796283407709-38fu",
+      "timestamp": "2026-12-03T07:36:47.709Z",
+      "actor": "arum1",
+      "actorId": null,
+      "role": null,
+      "classCode": null,
+      "ip": "127.0.0.1",
+      "action": "LOGIN_GAGAL",
+      "details": "Percobaan login gagal untuk akun \"arum1\"",
+      "metadata": {
+        "percobaan": 1
+      }
+    },
+    {
+      "id": "log-1796283391268-wzzh",
+      "timestamp": "2026-12-03T07:36:31.268Z",
+      "actor": "guru1",
+      "actorId": "usr_guru_01",
+      "role": "guru",
+      "classCode": null,
+      "ip": null,
+      "action": "LOGOUT",
+      "details": "Keluar dari sesi GURU",
+      "metadata": {}
+    },
+    {
+      "id": "log-1796283347779-fs2d",
+      "timestamp": "2026-12-03T07:35:47.779Z",
+      "actor": "guru1",
+      "actorId": "usr_guru_01",
+      "role": "guru",
+      "classCode": null,
+      "ip": "127.0.0.1",
+      "action": "LOGIN_SUCCESS",
+      "details": "Login berhasil sebagai GURU",
+      "metadata": {}
+    },
+    {
+      "id": "log-1796283333884-oqom",
+      "timestamp": "2026-12-03T07:35:33.884Z",
+      "actor": "siswa1",
+      "actorId": "usr_siswa_01",
+      "role": "siswa",
+      "classCode": "12345E",
+      "ip": null,
+      "action": "LOGOUT",
+      "details": "Keluar dari sesi SISWA",
+      "metadata": {}
+    },
+    {
+      "id": "log-1796283319712-81rw",
+      "timestamp": "2026-12-03T07:35:19.712Z",
+      "actor": "siswa1",
+      "actorId": "usr_siswa_01",
+      "role": "siswa",
+      "classCode": "12345E",
+      "ip": "127.0.0.1",
+      "action": "LOGIN_SUCCESS",
+      "details": "Login berhasil sebagai SISWA",
+      "metadata": {}
+    },
+    {
+      "id": "log-1796283100844-6mgc",
+      "timestamp": "2026-12-03T07:31:40.844Z",
+      "actor": "siswa1",
+      "actorId": "usr_siswa_01",
+      "role": "siswa",
+      "classCode": "12345E",
+      "ip": "127.0.0.1",
+      "action": "LOGIN_SUCCESS",
+      "details": "Login berhasil sebagai SISWA",
+      "metadata": {}
+    },
+    {
+      "id": "log-1796281450587-ksu6",
+      "timestamp": "2026-12-03T07:04:10.587Z",
+      "actor": "admin123",
+      "actorId": null,
+      "role": null,
+      "classCode": null,
+      "ip": "127.0.0.1",
+      "action": "LOGIN_GAGAL",
+      "details": "Percobaan login gagal untuk akun \"admin123\"",
+      "metadata": {
+        "percobaan": 1
+      }
+    },
+    {
+      "id": "log-1795586610942-nm09",
+      "timestamp": "2026-11-25T06:03:30.942Z",
+      "actor": "guru1",
+      "actorId": "usr_guru_01",
+      "role": "guru",
+      "classCode": null,
+      "ip": "127.0.0.1",
+      "action": "LOGIN_SUCCESS",
+      "details": "Login berhasil sebagai GURU",
+      "metadata": {}
+    },
+    {
+      "id": "log-1",
+      "timestamp": "2026-11-05T09:00:00.000Z",
+      "actor": "System",
+      "action": "PLATFORM_READY",
+      "details": "Sistem Asesmen MATH:TRACE Aktif & Terverifikasi"
+    }
+  ],
+  "securityEvents": [],
+  "detectionRules": [
+    {
+      "id": "login_gagal_berulang",
+      "nama": "Login Gagal Berulang",
+      "deskripsi": "Mendeteksi percobaan login gagal berulang pada satu akun atau satu IP.",
+      "aktif": true,
+      "ambang_nilai": 5,
+      "jendela_menit": 10,
+      "keparahan": "Tinggi",
+      "updated_at": "2026-11-25T06:03:30.942Z"
+    },
+    {
+      "id": "banyak_ip",
+      "nama": "Login Banyak IP / Perangkat",
+      "deskripsi": "Satu akun masuk dari beberapa alamat IP atau perangkat berbeda dalam waktu singkat.",
+      "aktif": true,
+      "ambang_nilai": 3,
+      "jendela_menit": 15,
+      "keparahan": "Tinggi",
+      "updated_at": "2026-11-25T06:03:30.942Z"
+    },
+    {
+      "id": "ujian_terlalu_cepat",
+      "nama": "Pengiriman Ujian Terlalu Cepat",
+      "deskripsi": "Siswa mengirim ujian jauh di bawah durasi wajar (persentase durasi minimum).",
+      "aktif": true,
+      "ambang_nilai": 15,
+      "jendela_menit": 60,
+      "keparahan": "Sedang",
+      "updated_at": "2026-11-25T06:03:30.942Z"
+    },
+    {
+      "id": "jawaban_identik",
+      "nama": "Jawaban Identik Berdekatan",
+      "deskripsi": "Beberapa siswa mengirim pola jawaban identik dalam jendela waktu berdekatan.",
+      "aktif": true,
+      "ambang_nilai": 2,
+      "jendela_menit": 5,
+      "keparahan": "Tinggi",
+      "updated_at": "2026-11-25T06:03:30.942Z"
+    },
+    {
+      "id": "pelanggaran_rls",
+      "nama": "Percobaan Akses Lintas Data (RLS)",
+      "deskripsi": "Siswa mencoba mengakses atau memodifikasi data milik pengguna lain.",
+      "aktif": true,
+      "ambang_nilai": 1,
+      "jendela_menit": 10,
+      "keparahan": "Tinggi",
+      "updated_at": "2026-11-25T06:03:30.942Z"
+    },
+    {
+      "id": "hapus_massal",
+      "nama": "Penghapusan Data Massal oleh Guru",
+      "deskripsi": "Guru menghapus soal, modul, atau siswa dalam jumlah besar sekaligus.",
+      "aktif": true,
+      "ambang_nilai": 5,
+      "jendela_menit": 5,
+      "keparahan": "Sedang",
+      "updated_at": "2026-11-25T06:03:30.942Z"
+    },
+    {
+      "id": "lonjakan_pendaftar",
+      "nama": "Lonjakan Pendaftar Guru",
+      "deskripsi": "Lonjakan pendaftaran akun guru baru dalam waktu singkat (indikasi spam).",
+      "aktif": true,
+      "ambang_nilai": 5,
+      "jendela_menit": 15,
+      "keparahan": "Sedang",
+      "updated_at": "2026-11-25T06:03:30.942Z"
+    },
+    {
+      "id": "login_akun_nonaktif",
+      "nama": "Upaya Login Akun Nonaktif/Ditolak",
+      "deskripsi": "Percobaan masuk ke akun yang berstatus nonaktif atau ditolak.",
+      "aktif": true,
+      "ambang_nilai": 1,
+      "jendela_menit": 10,
+      "keparahan": "Rendah",
+      "updated_at": "2026-11-25T06:03:30.942Z"
+    },
+    {
+      "id": "aktivitas_jam_tak_wajar",
+      "nama": "Aktivitas Jam Tidak Wajar",
+      "deskripsi": "Pola aktivitas tinggi di luar jam belajar wajar (00:00 - 04:30 WIB).",
+      "aktif": true,
+      "ambang_nilai": 10,
+      "jendela_menit": 60,
+      "keparahan": "Rendah",
+      "updated_at": "2026-11-25T06:03:30.942Z"
+    }
+  ]
+}

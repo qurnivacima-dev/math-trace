@@ -1,0 +1,553 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+@layer base {
+  :root {
+    /* LIGHT MODE (Editorial Investigation — Clean & Professional Lime/Slate) */
+    --bg-canvas: #f8fafc;
+    --bg-panel: #ffffff;
+    --bg-panel-muted: #f1f5f9;
+    --bg-panel-elevated: #ffffff;
+    --border-subtle: #e2e8f0;
+    --border-strong: #cbd5e1;
+    --text-primary: #0f172a;
+    --text-secondary: #475569;
+    --text-muted: #64748b;
+    
+    /* Editorial Signature Lime Accents */
+    --accent-lime: #65a30d;
+    --accent-lime-hover: #4d7c0f;
+    --accent-lime-bg: #ecfccb;
+    --accent-lime-glow: rgba(101, 163, 13, 0.2);
+    --accent-lime-contrast: #111813;
+    
+    --accent-red: #ef4444;
+    --accent-red-bg: #fee2e2;
+    --accent-amber: #f59e0b;
+    --accent-amber-bg: #fef3c7;
+    --accent-cyan: #0284c7;
+    --accent-cyan-bg: #e0f2fe;
+    --accent-purple: #7c3aed;
+    --accent-purple-bg: #f5f3ff;
+
+    /* Typographic Hierarchy (Poppins for small body/labels, Space Grotesk for display headings) */
+    --font-sans: 'Poppins', sans-serif;
+    --font-display: 'Space Grotesk', 'Poppins', sans-serif;
+    --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace;
+
+    --shadow-card: 0 1px 3px rgba(15, 23, 42, 0.05), 0 8px 24px -6px rgba(15, 23, 42, 0.06);
+    --shadow-elevated: 0 12px 32px -4px rgba(15, 23, 42, 0.1);
+  }
+
+  .dark {
+    /* DARK MODE (Editorial Investigation — Obsidian & Lime) */
+    --bg-canvas: #0b0f0e;
+    --bg-panel: #131a17;
+    --bg-panel-muted: #1b2420;
+    --bg-panel-elevated: #222e28;
+    --border-subtle: #23332c;
+    --border-strong: #364d43;
+    --text-primary: #f2f7f4;
+    --text-secondary: #9cb3a6;
+    --text-muted: #6b8275;
+
+    /* Luminous Cyber Lime Accents */
+    --accent-lime: #a3e635;
+    --accent-lime-hover: #bef264;
+    --accent-lime-bg: rgba(163, 230, 53, 0.12);
+    --accent-lime-glow: rgba(163, 230, 53, 0.28);
+    --accent-lime-contrast: #070f06;
+
+    --accent-red: #f87171;
+    --accent-red-bg: rgba(248, 113, 113, 0.14);
+    --accent-amber: #fbbf24;
+    --accent-amber-bg: rgba(251, 191, 36, 0.14);
+    --accent-cyan: #38bdf8;
+    --accent-cyan-bg: rgba(56, 189, 248, 0.14);
+    --accent-purple: #c084fc;
+    --accent-purple-bg: rgba(192, 132, 252, 0.14);
+
+    --shadow-card: 0 4px 20px -2px rgba(0, 0, 0, 0.5);
+    --shadow-elevated: 0 20px 40px -10px rgba(0, 0, 0, 0.7);
+  }
+
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-sans);
+    transition: background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s cubic-bezier(0.16, 1, 0.3, 1);
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+}
+
+.font-mono-code {
+  font-family: var(--font-sans);
+}
+
+.font-display {
+  font-family: var(--font-display);
+}
+
+.font-poppins {
+  font-family: 'Poppins', sans-serif;
+}
+
+.auth-portal-page {
+  position: relative;
+  isolation: isolate;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse at 14% 4%, rgba(52, 211, 153, 0.1), transparent 42%),
+    radial-gradient(ellipse at 88% 20%, rgba(14, 165, 233, 0.08), transparent 38%),
+    var(--bg-canvas);
+}
+
+.dark .auth-portal-page {
+  background:
+    radial-gradient(ellipse at 14% 4%, rgba(16, 185, 129, 0.13), transparent 42%),
+    radial-gradient(ellipse at 88% 20%, rgba(14, 165, 233, 0.08), transparent 38%),
+    var(--bg-canvas);
+}
+
+.auth-portal-grid {
+  position: absolute;
+  z-index: 0;
+  inset: 0;
+  pointer-events: none;
+  background-image:
+    linear-gradient(rgba(15, 118, 110, 0.028) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(15, 118, 110, 0.028) 1px, transparent 1px);
+  background-size: 58px 58px;
+  mask-image: radial-gradient(ellipse at center, black 8%, transparent 76%);
+}
+
+.dark .auth-portal-grid {
+  background-image:
+    linear-gradient(rgba(163, 230, 53, 0.035) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(163, 230, 53, 0.035) 1px, transparent 1px);
+}
+
+.auth-portal-header,
+.auth-portal-footer {
+  position: relative;
+  z-index: 10;
+  border-color: var(--border-subtle);
+}
+
+.auth-portal-header {
+  background: color-mix(in srgb, var(--bg-canvas) 82%, transparent);
+  backdrop-filter: blur(18px);
+}
+
+.auth-portal-footer {
+  background: color-mix(in srgb, var(--bg-canvas) 72%, transparent);
+  backdrop-filter: blur(18px);
+}
+
+.auth-portal-card {
+  position: relative;
+  border: 1px solid color-mix(in srgb, var(--border-subtle) 82%, transparent);
+  border-radius: 1.75rem;
+  background: color-mix(in srgb, var(--bg-panel) 92%, transparent);
+  box-shadow: var(--shadow-elevated);
+  backdrop-filter: blur(20px);
+}
+
+.auth-portal-card input {
+  border-radius: 0.85rem;
+  transition: border-color 180ms ease, box-shadow 180ms ease, background-color 180ms ease;
+}
+
+.auth-portal-card input:focus {
+  box-shadow: 0 0 0 3px var(--accent-lime-glow);
+}
+
+.auth-portal-card input[type="file"] {
+  border-radius: 0.85rem;
+}
+
+.auth-portal-card form button[type="submit"],
+.auth-portal-card form + button,
+.auth-portal-card > button {
+  border-radius: 0.9rem;
+}
+
+.auth-role-selector {
+  border: 1px solid var(--border-subtle);
+  border-radius: 1rem;
+  background: color-mix(in srgb, var(--bg-panel-muted) 84%, transparent);
+}
+
+.auth-role-selector button {
+  border-radius: 0.75rem;
+}
+
+.auth-portal-page .auth-portal-brandmark {
+  overflow: hidden;
+  border-radius: 0.75rem;
+  background: #fff;
+  box-shadow: 0 4px 14px rgba(15, 23, 42, 0.1);
+}
+
+.mathtrace-intro {
+  --intro-bg: #fbfdfc;
+  --intro-fg: #102b38;
+  --intro-grid-color: rgba(15, 118, 110, 0.035);
+  --intro-glow-color: rgba(110, 231, 183, 0.2);
+  --intro-orbit-color: rgba(15, 118, 110, 0.1);
+  --intro-dot-color: #059669;
+  --intro-halo-color: rgba(110, 231, 183, 0.25);
+  --intro-logo-surface: transparent;
+  --intro-logo-border: transparent;
+  --intro-logo-shadow: none;
+  --intro-heading: #0f172a;
+  --intro-accent-start: #0369a1;
+  --intro-accent-middle: #047857;
+  --intro-accent-end: #4d7c0f;
+  --intro-scan-color: rgba(5, 150, 105, 0.6);
+  --intro-point-blue: #0ea5e9;
+  --intro-point-green: #65a30d;
+  --intro-progress-track: rgba(15, 23, 42, 0.1);
+  --intro-progress-gradient: linear-gradient(90deg, #0284c7, #059669, #65a30d);
+  --intro-status: rgba(71, 85, 105, 0.7);
+  isolation: isolate;
+  background-color: var(--intro-bg);
+  color: var(--intro-fg);
+  animation: intro-screen-exit 600ms ease-in 5.9s forwards;
+  transition: background-color 250ms ease, color 250ms ease;
+}
+
+.mathtrace-intro[data-theme="dark"] {
+  --intro-bg: #0b0f0e;
+  --intro-fg: #f2f7f4;
+  --intro-grid-color: rgba(163, 230, 53, 0.045);
+  --intro-glow-color: rgba(16, 185, 129, 0.18);
+  --intro-orbit-color: rgba(163, 230, 53, 0.14);
+  --intro-dot-color: #a3e635;
+  --intro-halo-color: rgba(52, 211, 153, 0.25);
+  --intro-logo-surface: #f8fafc;
+  --intro-logo-border: rgba(255, 255, 255, 0.28);
+  --intro-logo-shadow: 0 24px 70px rgba(0, 0, 0, 0.42);
+  --intro-heading: #f2f7f4;
+  --intro-accent-start: #7dd3fc;
+  --intro-accent-middle: #6ee7b7;
+  --intro-accent-end: #bef264;
+  --intro-scan-color: rgba(52, 211, 153, 0.75);
+  --intro-point-blue: #7dd3fc;
+  --intro-point-green: #bef264;
+  --intro-progress-track: rgba(255, 255, 255, 0.12);
+  --intro-progress-gradient: linear-gradient(90deg, #38bdf8, #34d399, #bef264);
+  --intro-status: rgba(203, 213, 225, 0.58);
+}
+
+.intro-grid {
+  background-image:
+    linear-gradient(var(--intro-grid-color) 1px, transparent 1px),
+    linear-gradient(90deg, var(--intro-grid-color) 1px, transparent 1px);
+  background-size: 58px 58px;
+  mask-image: radial-gradient(ellipse at center, black 8%, transparent 76%);
+}
+
+.intro-glow,
+.intro-logo-halo {
+  background-color: var(--intro-glow-color);
+}
+
+.intro-orbit {
+  border-color: var(--intro-orbit-color);
+}
+
+.intro-orbit-dot {
+  background-color: var(--intro-dot-color);
+  box-shadow: 0 0 20px 5px var(--intro-glow-color);
+}
+
+.intro-logo-halo {
+  background-color: var(--intro-halo-color);
+}
+
+.intro-logo-panel {
+  background: var(--intro-logo-surface);
+  border: 1px solid var(--intro-logo-border);
+  box-shadow: var(--intro-logo-shadow);
+}
+
+.intro-orbit {
+  animation: intro-orbit-spin 42s linear infinite;
+}
+
+.intro-orbit-reverse {
+  animation-direction: reverse;
+  animation-duration: 34s;
+}
+
+.intro-orbit-dot {
+  transform: translateY(-50%);
+  animation: intro-dot-pulse 2.4s ease-in-out infinite;
+}
+
+.intro-logo-halo {
+  animation: intro-halo-breathe 3s ease-in-out infinite alternate;
+}
+
+.intro-logo-art {
+  mix-blend-mode: multiply;
+  animation:
+    intro-logo-arrive 1.3s cubic-bezier(0.2, 0.8, 0.2, 1) both,
+    intro-logo-float 2.6s ease-in-out 1.3s infinite;
+}
+
+.mathtrace-intro[data-theme="dark"] .intro-logo-art {
+  mix-blend-mode: normal;
+}
+
+.intro-logo-scan {
+  background: linear-gradient(90deg, transparent, var(--intro-scan-color), transparent);
+  animation: intro-scan 2.8s ease-in-out 0.5s infinite;
+}
+
+.intro-point-blue {
+  background: var(--intro-point-blue);
+  box-shadow: 0 0 14px 3px var(--intro-glow-color);
+}
+
+.intro-point-green {
+  background: var(--intro-point-green);
+  box-shadow: 0 0 14px 3px var(--intro-glow-color);
+}
+
+.intro-heading {
+  color: var(--intro-heading);
+}
+
+.intro-heading-accent {
+  background-image: linear-gradient(90deg, var(--intro-accent-start), var(--intro-accent-middle), var(--intro-accent-end));
+}
+
+.intro-progress-track {
+  background: var(--intro-progress-track);
+}
+
+.intro-progress-fill {
+  background-image: var(--intro-progress-gradient);
+}
+
+.intro-status {
+  color: var(--intro-status);
+}
+
+.intro-copy {
+  opacity: 0;
+  animation: intro-copy-arrive 700ms ease-out forwards;
+}
+
+.intro-copy-delay-2 {
+  animation-delay: 250ms;
+}
+
+.intro-progress-fill {
+  transform: scaleX(0);
+  transform-origin: left;
+  animation: intro-progress 6s cubic-bezier(0.45, 0, 0.55, 1) forwards;
+}
+
+@keyframes intro-screen-exit {
+  to {
+    opacity: 0;
+    transform: scale(1.015);
+  }
+}
+
+@keyframes intro-orbit-spin {
+  to {
+    transform: translate(-50%, -50%) rotate(360deg);
+  }
+}
+
+@keyframes intro-dot-pulse {
+  50% {
+    opacity: 0.45;
+    box-shadow: 0 0 8px 2px rgba(190, 242, 100, 0.3);
+  }
+}
+
+@keyframes intro-halo-breathe {
+  to {
+    opacity: 0.58;
+    transform: scale(1.12);
+  }
+}
+
+@keyframes intro-logo-arrive {
+  from {
+    opacity: 0;
+    filter: blur(7px);
+    transform: translateY(34px) scale(0.78) rotate(-7deg);
+  }
+  to {
+    opacity: 1;
+    filter: blur(0);
+    transform: translateY(0) scale(1) rotate(0);
+  }
+}
+
+@keyframes intro-logo-float {
+  0%,
+  100% {
+    transform: translateY(0) rotate(-1.5deg) scale(1);
+  }
+  50% {
+    transform: translateY(-14px) rotate(1.5deg) scale(1.035);
+  }
+}
+
+@keyframes intro-scan {
+  0% {
+    opacity: 0;
+    transform: translateY(0);
+  }
+  20%,
+  75% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(240px);
+  }
+}
+
+@keyframes intro-copy-arrive {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes intro-progress {
+  to {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .intro-orbit,
+  .intro-orbit-dot,
+  .intro-logo-halo,
+  .intro-logo-scan,
+  .intro-progress-fill {
+    animation: none;
+  }
+
+  .intro-logo-art,
+  .intro-copy {
+    opacity: 1;
+    animation: none;
+    transform: none;
+  }
+}
+
+/* Subtle glowing accent utilities */
+.glow-card {
+  box-shadow: var(--shadow-card);
+}
+
+/* Interactive card hover transitions */
+.card-interactive {
+  transition: transform 0.2s cubic-bezier(0.16, 1, 0.3, 1), 
+              border-color 0.2s ease, 
+              box-shadow 0.2s ease, 
+              background-color 0.2s ease;
+}
+
+.card-interactive:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--shadow-card);
+  border-color: var(--accent-lime);
+}
+
+/* Custom scrollbars */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: var(--border-subtle);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: var(--border-strong);
+}
+
+/* MathLive <math-field> & KaTeX Integration */
+math-field.mathtrace-mathfield {
+  background: transparent;
+  color: var(--text-primary);
+  font-size: 15px;
+  line-height: 1.65;
+  border: none;
+  padding: 2px 0;
+  width: 100%;
+  max-width: 100%;
+  min-height: 58px;
+  overflow: visible;
+  --hue: 84;
+  --contains-highlight-background-color: rgba(101, 163, 13, 0.14);
+  --selection-background-color: rgba(101, 163, 13, 0.25);
+  --selection-color: var(--text-primary);
+  --caret-color: var(--accent-lime);
+  --placeholder-color: var(--text-muted);
+  --placeholder-opacity: 0.7;
+}
+
+math-field.mathtrace-mathfield.mathtrace-mathfield-compact {
+  min-height: 30px;
+  font-size: 14px;
+}
+
+math-field.mathtrace-mathfield:focus-within,
+math-field.mathtrace-mathfield:focus {
+  outline: none;
+}
+
+/* Hide MathLive's built-in corner icons since MathFieldInput provides unified right-corner Teks/Rumus & Keyboard buttons */
+math-field.mathtrace-mathfield::part(virtual-keyboard-toggle),
+math-field.mathtrace-mathfield::part(menu-toggle) {
+  display: none;
+}
+
+/* Ensure MathLive virtual keyboard renders crisply above modals inside iframe */
+body > .ML__keyboard,
+.ML__keyboard {
+  --keyboard-zindex: 9999;
+  z-index: 9999 !important;
+  --keyboard-background: #f1f5f9;
+  --keycap-background: #ffffff;
+  --keycap-background-hover: #ecfccb;
+  --keycap-text: #0f172a;
+  --keycap-secondary-text: #64748b;
+  --keycap-border: #cbd5e1;
+}
+
+.dark body > .ML__keyboard,
+.dark .ML__keyboard {
+  --keyboard-background: #0f1713;
+  --keycap-background: #1b2420;
+  --keycap-background-hover: #2a3a32;
+  --keycap-text: #f2f7f4;
+  --keycap-secondary-text: #9cb3a6;
+  --keycap-border: #364d43;
+}
+
+.katex {
+  font-size: 1.04em;
+}
+

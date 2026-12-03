@@ -1,0 +1,8 @@
+{
+  "name": "MATH:TRACE last",
+  "description": "Mathematics Assessment \u0026 Insight Platform. Asesmen matematika berbasis investigasi dan confidence-trace untuk Kelas X SMA / Fase E.",
+  "requestFramePermissions": [],
+  "majorCapabilities": [
+    "MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"
+  ]
+}
